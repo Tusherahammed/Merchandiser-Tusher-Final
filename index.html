@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tusher Ahammed Joy — Merchandiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0e0c0a;color:#f0ebe0;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+:root{
+  --gold:#d4a843;
+  --gold2:#f0c96a;
+  --ink:#0e0c0a;
+  --card:#1c1916;
+  --surface:#161412;
+  --dim:#7e7568;
+  --line:rgba(212,168,67,.2);
+  --mono:'DM Mono',monospace;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --r:12px;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;
+  background:rgba(14,12,10,.95);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.05em}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── HIRE ME BUTTON ── */
+.hire-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 24px;
+  background:var(--gold);color:var(--ink);
+  border:none;border-radius:100px;
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;text-decoration:none;
+  transition:background .2s,transform .15s;
+  white-space:nowrap;
+}
+.hire-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.hire-btn svg{width:13px;height:13px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 80px 60px;gap:28px;max-width:1100px;margin:0 auto;width:100%}
+.hero-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.hero-left{flex:1;min-width:0}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.tag::before{content:'';width:24px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(52px,6.5vw,96px);font-weight:700;line-height:.9;margin-bottom:18px;letter-spacing:-.01em}
+h1 em{color:var(--gold);font-style:italic;display:block}
+.role{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:28px}
+.desc{font-size:15px;line-height:1.85;color:rgba(240,235,224,.52);max-width:420px;margin-bottom:32px}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.actions .hire-btn{padding:13px 30px;font-size:12px}
+.contacts{display:flex;flex-direction:column;gap:8px}
+.contacts a{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim);text-decoration:none;transition:color .2s}
+.contacts a:hover{color:var(--gold)}
+.contacts a svg{width:13px;height:13px;flex-shrink:0;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+
+/* ── HERO PHOTO ── */
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:18px;flex-shrink:0}
+.photo-ring{
+  width:210px;height:210px;border-radius:50%;
+  border:2px solid var(--gold);
+  position:relative;overflow:hidden;
+  box-shadow:0 0 0 8px rgba(212,168,67,.07);
+}
+.ph-default{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a1510,#2b2218);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+.ph-default svg{width:42px;height:42px;color:var(--gold);opacity:.4;fill:none;stroke:currentColor;stroke-width:1.2}
+.ph-default span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-align:center;line-height:1.8}
+#heroPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:210px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px}
+.stat-n{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--gold);line-height:1}
+.stat-l{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:4px}
+
+/* ── SECTIONS ── */
+.sec{padding:88px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+.sec-tag{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-tag::before{content:'';width:18px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-size:clamp(32px,4.5vw,56px);font-weight:700;line-height:.95;margin-bottom:44px;letter-spacing:-.01em}
+
+/* ── ABOUT ── */
+.about{background:var(--surface)}
+.about-p{font-size:15px;line-height:2;color:rgba(240,235,224,.62);max-width:740px}
+
+/* ── EXPERIENCE ── */
+.exp-wrap{display:flex;flex-direction:column;gap:16px}
+.exp-card{
+  background:var(--card);border:1px solid var(--line);
+  border-left:3px solid var(--gold);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:28px 32px;
+  transition:transform .3s,background .3s;
+}
+.exp-card:hover{transform:translateX(5px);background:#201e1a}
+.exp-date{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.exp-title{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:3px;letter-spacing:-.01em}
+.exp-org{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:16px}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.exp-ul li{font-size:13px;color:rgba(240,235,224,.58);padding-left:16px;position:relative;line-height:1.7}
+.exp-ul li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:10px;top:4px}
+
+/* ── CAROUSEL ── */
+.recent-work{background:var(--surface)}
+.carousel{position:relative;padding:0 50px}
+.car-viewport{overflow:hidden;border-radius:var(--r)}
+.car-track{
+  display:flex;
+  gap:14px;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.car-slide{
+  flex:0 0 auto;
+  height:220px;
+  border-radius:var(--r);
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+  border:1px solid var(--line);
+  transition:border-color .3s;
+}
+.car-slide:hover{border-color:rgba(212,168,67,.5)}
+.car-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.car-face::before{
+  content:'';
+  position:absolute;top:-40px;right:-40px;
+  width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.car-face::after{
+  content:'';
+  position:absolute;bottom:-30px;left:-30px;
+  width:110px;height:110px;border-radius:50%;
+  background:rgba(255,255,255,.03);
+}
+.car-icon{font-size:40px;position:relative;z-index:1;line-height:1}
+.car-tool{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;position:relative;z-index:1;margin-top:6px;letter-spacing:-.01em}
+.car-desc{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.45);position:relative;z-index:1;margin-top:3px}
+.car-num-badge{position:absolute;top:10px;right:12px;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.2);z-index:2}
+.car-slide img.car-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  display:none;
+  transition:transform .5s;
+}
+.car-slide.has-photo img.car-img{display:block}
+.car-slide.has-photo .car-face{display:none}
+.car-slide.has-photo:hover img.car-img{transform:scale(1.05)}
+.car-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.78) 0%,transparent 55%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:12px;
+  pointer-events:none;z-index:3;
+}
+.car-slide:hover .car-ov{opacity:1}
+.car-ov-row{display:flex;align-items:center;gap:7px}
+.car-eye{
+  width:27px;height:27px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+}
+.car-eye svg{width:11px;height:11px;stroke:#0e0c0a;fill:none;stroke-width:2}
+.car-ov-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.car-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;
+  background:var(--card);border:1px solid var(--gold);
+  color:var(--gold);cursor:pointer;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s,transform .2s;
+}
+.car-btn:hover{background:var(--gold);color:var(--ink);transform:translateY(-50%) scale(1.1)}
+.car-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.car-prev{left:0}.car-next{right:0}
+.car-foot{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.car-dots{display:flex;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(212,168,67,.18);border:1px solid rgba(212,168,67,.28);cursor:pointer;transition:background .25s,transform .25s}
+.dot.on{background:var(--gold);transform:scale(1.35)}
+.car-ctr{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:100px;padding:14px 20px;font-size:13px;text-align:center;transition:border-color .2s,transform .2s;font-family:'DM Sans',sans-serif}
+.sk:hover{border-color:var(--gold);transform:scale(1.02)}
+.sk.hot{background:linear-gradient(135deg,var(--gold),#b8813a);color:var(--ink);font-weight:500}
+
+/* ── LANGUAGES ── */
+.lang-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lang-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 10px;text-align:center;transition:border-color .3s}
+.lang-card:hover{border-color:var(--gold)}
+.lang-name{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:5px;letter-spacing:-.01em}
+.lang-lv{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:13px}
+.lang-bg{height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.lang-bar{height:100%;background:linear-gradient(to right,var(--gold),var(--gold2));border-radius:2px;transform:scaleX(0);transform-origin:left;animation:barGrow 1.4s ease forwards}
+@keyframes barGrow{to{transform:scaleX(1)}}
+.lang-pct{font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:7px}
+
+/* ── EDUCATION ── */
+.edu-list{position:relative;padding-left:34px;display:flex;flex-direction:column;gap:34px}
+.edu-list::before{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:1px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.edu-item{position:relative}
+.edu-item::before{content:'';position:absolute;left:-31px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.edu-yr{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.edu-deg{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:3px;letter-spacing:-.01em}
+.edu-school{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:7px}
+.edu-badge{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--gold);background:rgba(212,168,67,.09);border:1px solid rgba(212,168,67,.28);padding:3px 11px;border-radius:100px}
+
+/* ── HOBBIES ── */
+.hobby-row{display:flex;gap:10px;flex-wrap:wrap}
+.hobby-tag{display:flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--line);border-radius:100px;font-size:13px;transition:border-color .2s,background .2s;cursor:default;font-family:'DM Sans',sans-serif}
+.hobby-tag:hover{border-color:var(--gold);background:rgba(212,168,67,.07)}
+
+/* ── FOOTER ── */
+footer{background:#070604;padding:52px 40px 30px;text-align:center}
+.ft-name{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--gold);margin-bottom:5px;letter-spacing:-.01em}
+.ft-role{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:30px}
+.soc-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.soc-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;border:1px solid var(--line);border-radius:100px;
+  text-decoration:none;font-family:var(--mono);font-size:10px;
+  color:#f0ebe0;position:relative;overflow:hidden;transition:border-color .25s;
+}
+.soc-btn::before{content:'';position:absolute;inset:0;background:var(--sc,var(--gold));opacity:0;transition:opacity .25s}
+.soc-btn:hover::before{opacity:.13}
+.soc-btn:hover{border-color:var(--sc,var(--gold))}
+.soc-btn svg,.soc-btn span{position:relative;z-index:1}
+.soc-btn svg{width:14px;height:14px}
+.fb{--sc:#1877f2}.ig{--sc:#e1306c}.wa{--sc:#25d366}.ml{--sc:var(--gold)}
+.ft-copy{font-family:var(--mono);font-size:10px;color:rgba(126,117,104,.35);border-top:1px solid rgba(255,255,255,.04);padding-top:22px}
+
+/* ── LIGHTBOX ── */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:all}
+.lb img{max-width:88vw;max-height:86vh;border-radius:var(--r);border:1px solid var(--line);transform:scale(.88);transition:transform .3s}
+.lb.on img{transform:scale(1)}
+.lb-x{position:absolute;top:18px;right:22px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,168,67,.3);background:transparent;color:#f0ebe0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-x:hover{background:rgba(212,168,67,.15)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.rv.on{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  .hero-wrap{display:block}
+  .hero{flex-direction:column;padding:94px 20px 52px;gap:28px;text-align:center;max-width:100%}
+  .tag{justify-content:center}
+  .desc{margin:0 auto 28px}
+  .actions{justify-content:center}
+  .contacts{align-items:center}
+  .hero-right{order:-1}
+  .photo-ring{width:180px;height:180px}
+  .stats{width:180px}
+  .sec{padding:60px 20px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .lang-grid{grid-template-columns:repeat(3,1fr)}
+  footer{padding:40px 20px 24px}
+  .carousel{padding:0 38px}
+}
+@media(max-width:480px){
+  nav{padding:11px 14px}
+  .hire-btn{padding:8px 16px;font-size:10px}
+  .hero{padding:82px 14px 46px}
+  h1{font-size:48px}
+  .photo-ring{width:150px;height:150px}
+  .ph-default svg{width:34px;height:34px}
+  .stats{width:100%;max-width:240px}
+  .stat{padding:11px}
+  .stat-n{font-size:22px}
+  .actions .hire-btn{padding:12px 26px}
+  .sec{padding:46px 14px}
+  h2{font-size:28px;margin-bottom:30px}
+  .skills-grid{grid-template-columns:1fr}
+  .lang-grid{grid-template-columns:1fr 1fr}
+  .exp-card{padding:20px 16px}
+  .soc-row{gap:7px}
+  .soc-btn{padding:9px 12px;font-size:10px}
+  .ft-name{font-size:30px}
+  footer{padding:34px 14px 20px}
+  .carousel{padding:0 30px}
+  .car-btn{width:28px;height:28px}
+  .car-btn svg{width:13px;height:13px}
+  .car-slide{height:180px}
+  .car-icon{font-size:32px}
+  .car-tool{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TA</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#exp">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="hire-btn" href="mailto:tusherahammed321@gmail.com">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    Hire Me
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+<section class="hero">
+  <div class="hero-left">
+    <div class="tag">Portfolio 2025</div>
+    <h1>Tusher<br>Ahammed<em>Joy</em></h1>
+    <div class="role">Merchandiser · MC Emblem Manufacturing Ltd.</div>
+    <p class="desc">A dedicated merchandiser with a mechanical engineering background, blending technical understanding with production coordination, sampling, and international buyer communication.</p>
+    <div class="actions">
+      <a class="hire-btn" href="mailto:tusherahammed321@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Hire Me
+      </a>
+      <div class="contacts">
+        <a href="https://wa.me/8801646696978" target="_blank">
+          <svg viewBox="0 0 24 24" fill="var(--gold)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +8801646-696978
+        </a>
+        <a href="mailto:tusherahammed321@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          tusherahammed321@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-ring">
+      <div class="ph-default" id="phDef">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Your Photo<br>Here</span>
+      </div>
+      <img id="heroPhoto" src="images/Tusher ahmmed joy.jpg" alt="Tusher Ahammed Joy">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Years Exp.</div></div>
+      <div class="stat"><div class="stat-n">5</div><div class="stat-l">Languages</div></div>
+      <div class="stat"><div class="stat-n">3.23</div><div class="stat-l">CGPA</div></div>
+      <div class="stat"><div class="stat-n">HSK3</div><div class="stat-l">Chinese</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ABOUT -->
+<section class="sec about rv" id="about">
+  <div class="wrap">
+    <div class="sec-tag">01 — About</div>
+    <h2>About Me</h2>
+    <p class="about-p">I am a dedicated and detail-oriented Merchandiser with a strong background in product development, production coordination, and international communication. With academic knowledge in Mechanical Engineering and practical experience in manufacturing and education, I bring a balanced combination of technical understanding and organisational skills.<br><br>My experience spans sampling, production follow-up, shipment coordination, and client communication. I also hold an HSK Level 3 certification in Chinese, enriched by a full-year language programme in China.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec rv" id="exp">
+  <div class="wrap">
+    <div class="sec-tag">02 — Experience</div>
+    <h2>Work Experience</h2>
+    <div class="exp-wrap">
+      <div class="exp-card">
+        <div class="exp-date">2025 — Present</div>
+        <div class="exp-title">Merchandiser</div>
+        <div class="exp-org">MC Emblem Manufacturing Ltd.</div>
+        <ul class="exp-ul">
+          <li>Managing product development from sampling to final shipment</li>
+          <li>Coordinating with production, quality control &amp; commercial teams</li>
+          <li>Handling buyer communication &amp; ensuring requirement fulfillment</li>
+          <li>Monitoring order progress &amp; maintaining delivery schedules</li>
+          <li>Preparing packing lists, shipment documents &amp; inspection reports</li>
+          <li>Ensuring quality standards &amp; resolving production issues</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-date">2023 — 2024</div>
+        <div class="exp-title">Physics Teacher</div>
+        <div class="exp-org">Chandsar High School, Cantonment, Comilla</div>
+        <ul class="exp-ul">
+          <li>Delivered structured Physics lessons for secondary-level students</li>
+          <li>Simplified complex concepts for improved student comprehension</li>
+          <li>Prepared lesson plans, exams &amp; academic assessments</li>
+          <li>Helped students develop analytical &amp; problem-solving skills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT WORK — CAROUSEL -->
+<section class="sec recent-work rv" id="work">
+  <div class="wrap">
+    <div class="sec-tag">03 — Portfolio</div>
+    <h2>Recent Work</h2>
+
+    <div class="carousel">
+      <button class="car-btn car-prev" id="carPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div class="car-viewport" id="carVP">
+        <div class="car-track" id="carTrack">
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#1a6e3c,#0d4a28)">
+            <div class="car-face">
+              <div class="car-icon">📊</div>
+              <div class="car-tool">Microsoft Excel</div>
+              <div class="car-desc">Data Analysis &amp; Reports</div>
+            </div>
+            <div class="car-num-badge">01/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#c0392b,#7b241c)">
+            <div class="car-face">
+              <div class="car-icon">📑</div>
+              <div class="car-tool">PowerPoint</div>
+              <div class="car-desc">Presentation Design</div>
+            </div>
+            <div class="car-num-badge">02/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#d4680a,#9a4a06)">
+            <div class="car-face">
+              <div class="car-icon">🎨</div>
+              <div class="car-tool">Adobe Illustrator</div>
+              <div class="car-desc">Vector &amp; Branding</div>
+            </div>
+            <div class="car-num-badge">03/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#1a3a8b,#0d2260)">
+            <div class="car-face">
+              <div class="car-icon">🤖</div>
+              <div class="car-tool">AI Tools</div>
+              <div class="car-desc">AI-Powered Workflow</div>
+            </div>
+            <div class="car-num-badge">04/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#6c3483,#4a235a)">
+            <div class="car-face">
+              <div class="car-icon">📋</div>
+              <div class="car-tool">Production Report</div>
+              <div class="car-desc">Shipment Coordination</div>
+            </div>
+            <div class="car-num-badge">05/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#1a5276,#0d3352)">
+            <div class="car-face">
+              <div class="car-icon">📝</div>
+              <div class="car-tool">Microsoft Word</div>
+              <div class="car-desc">Documentation</div>
+            </div>
+            <div class="car-num-badge">06/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#1e8449,#145a32)">
+            <div class="car-face">
+              <div class="car-icon">✅</div>
+              <div class="car-tool">Quality Control</div>
+              <div class="car-desc">QC Inspection Reports</div>
+            </div>
+            <div class="car-num-badge">07/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#784212,#4a2809)">
+            <div class="car-face">
+              <div class="car-icon">🏷️</div>
+              <div class="car-tool">Label Design</div>
+              <div class="car-desc">Emblem &amp; Branding</div>
+            </div>
+            <div class="car-num-badge">08/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#512e8b,#2e1a5c)">
+            <div class="car-face">
+              <div class="car-icon">📈</div>
+              <div class="car-tool">Data Dashboard</div>
+              <div class="car-desc">Order Tracking</div>
+            </div>
+            <div class="car-num-badge">09/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+          <div class="car-slide" style="background:linear-gradient(145deg,#117a65,#0b5345)">
+            <div class="car-face">
+              <div class="car-icon">⚡</div>
+              <div class="car-tool">AI Workflow</div>
+              <div class="car-desc">Smart Automation</div>
+            </div>
+            <div class="car-num-badge">10/10</div>
+            <img class="car-img" src="" alt="">
+            <div class="car-ov"><div class="car-ov-row"><div class="car-eye"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0c0a" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="car-ov-lbl">View</span></div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="car-btn car-next" id="carNext" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="car-foot">
+      <div class="car-dots" id="carDots"></div>
+      <div class="car-ctr" id="carCtr">1 / 10</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec rv" id="skills">
+  <div class="wrap">
+    <div class="sec-tag">04 — Skills</div>
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+      <div class="sk hot">Production Planning</div>
+      <div class="sk hot">Buyer Communication</div>
+      <div class="sk hot">Time Management</div>
+      <div class="sk">Microsoft Word</div>
+      <div class="sk">Microsoft Excel</div>
+      <div class="sk">PowerPoint</div>
+      <div class="sk">Adobe Illustrator</div>
+      <div class="sk">HTML &amp; CSS</div>
+      <div class="sk">Fundamentals of AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="sec rv" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-tag">05 — Languages</div>
+    <h2>Languages</h2>
+    <div class="lang-grid">
+      <div class="lang-card"><div class="lang-name">Bangla</div><div class="lang-lv">Native</div><div class="lang-bg"><div class="lang-bar" style="width:100%"></div></div><div class="lang-pct">100%</div></div>
+      <div class="lang-card"><div class="lang-name">Hindi</div><div class="lang-lv">Like Native</div><div class="lang-bg"><div class="lang-bar" style="width:90%"></div></div><div class="lang-pct">90%</div></div>
+      <div class="lang-card"><div class="lang-name">English</div><div class="lang-lv">Fluent</div><div class="lang-bg"><div class="lang-bar" style="width:80%"></div></div><div class="lang-pct">80%</div></div>
+      <div class="lang-card"><div class="lang-name">Urdu</div><div class="lang-lv">Conversational</div><div class="lang-bg"><div class="lang-bar" style="width:70%"></div></div><div class="lang-pct">70%</div></div>
+      <div class="lang-card"><div class="lang-name">Chinese</div><div class="lang-lv">HSK 3</div><div class="lang-bg"><div class="lang-bar" style="width:30%"></div></div><div class="lang-pct">30%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec rv">
+  <div class="wrap">
+    <div class="sec-tag">06 — Education</div>
+    <h2>Education</h2>
+    <div class="edu-list">
+      <div class="edu-item"><div class="edu-yr">2024</div><div class="edu-deg">Chinese Language Program</div><div class="edu-school">Hunan Automotive Vocational University, China</div><span class="edu-badge">HSK Level 3</span></div>
+      <div class="edu-item"><div class="edu-yr">2018 — 2022</div><div class="edu-deg">B.Sc. in Mechanical Engineering</div><div class="edu-school">Chittagong Institute of Engineering &amp; Technology</div><span class="edu-badge">CGPA 3.23 / 4.00</span></div>
+      <div class="edu-item"><div class="edu-yr">2016</div><div class="edu-deg">Higher Secondary Certificate (H.S.C)</div><div class="edu-school">Cantonment College, Comilla</div><span class="edu-badge">GPA 4.17 / 5.00</span></div>
+      <div class="edu-item"><div class="edu-yr">2014</div><div class="edu-deg">Secondary School Certificate (S.S.C)</div><div class="edu-school">Ibn Taimiya School &amp; College</div><span class="edu-badge">GPA 5.00 / 5.00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section class="sec rv" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sec-tag">07 — Interests</div>
+    <h2>Hobbies</h2>
+    <div class="hobby-row">
+      <div class="hobby-tag">📚 Reading Novels</div>
+      <div class="hobby-tag">✈️ Traveling</div>
+      <div class="hobby-tag">🌱 Farming</div>
+      <div class="hobby-tag">💡 Learning New Things</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="ft-name">Tusher Ahammed Joy</div>
+  <div class="ft-role">Merchandiser · MC Emblem Manufacturing Ltd.</div>
+  <div class="soc-row">
+    <a class="soc-btn fb" href="https://www.facebook.com" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073c0 6.027 4.388 11.02 10.125 11.927v-8.437H7.078v-3.49h3.047V9.43c0-3.022 1.792-4.692 4.533-4.692 1.313 0 2.686.235 2.686.235v2.953h-1.514c-1.49 0-1.955.93-1.955 1.874v2.25h3.328l-.532 3.49h-2.796v8.437C19.612 23.093 24 18.1 24 12.073z"/></svg>
+      <span>Facebook</span>
+    </a>
+    <a class="soc-btn ig" href="https://www.instagram.com" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="soc-btn wa" href="https://wa.me/8801646696978" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="soc-btn ml" href="mailto:tusherahammed321@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Email</span>
+    </a>
+  </div>
+  <div class="ft-copy">© 2025 Tusher Ahammed Joy · All information declared true and correct.</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-x" id="lbX">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  var img = document.getElementById('heroPhoto');
+  if(img.getAttribute('src') !== ''){
+    img.style.display = 'block';
+    document.getElementById('phDef').style.display = 'none';
+  }
+})();
+
+(function(){
+  var vp=document.getElementById('carVP'),track=document.getElementById('carTrack'),slides=Array.from(document.querySelectorAll('.car-slide')),dotsEl=document.getElementById('carDots'),ctrEl=document.getElementById('carCtr'),GAP=14,total=slides.length,cur=0,timer=null;
+  function pv(){return window.innerWidth<500?1:window.innerWidth<800?2:3}
+  function sw(){return(vp.offsetWidth-GAP*(pv()-1))/pv()}
+  function setW(){var w=sw();slides.forEach(function(s){s.style.width=w+'px'})}
+  slides.forEach(function(s){
+    var img=s.querySelector('.car-img');
+    if(img&&img.getAttribute('src')!=='') s.classList.add('has-photo');
+    s.addEventListener('click',function(){if(s.classList.contains('has-photo'))openLB(img.src)});
+  });
+  slides.forEach(function(_,i){
+    var d=document.createElement('div');
+    d.className='dot'+(i===0?' on':'');
+    d.addEventListener('click',function(){goTo(i);resetTimer()});
+    dotsEl.appendChild(d);
+  });
+  function upDots(){dotsEl.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===cur)})}
+  function goTo(idx){var max=total-pv();cur=Math.max(0,Math.min(idx,max<0?0:max));track.style.transform='translateX(-'+(cur*(sw()+GAP))+'px)';upDots();ctrEl.textContent=(cur+1)+' / '+total}
+  function startTimer(){timer=setInterval(function(){goTo(cur>=total-pv()?0:cur+1)},2500)}
+  function resetTimer(){clearInterval(timer);startTimer()}
+  document.getElementById('carPrev').addEventListener('click',function(){goTo(cur-1);resetTimer()});
+  document.getElementById('carNext').addEventListener('click',function(){goTo(cur+1);resetTimer()});
+  var tx=0;
+  track.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;clearInterval(timer)},{passive:true});
+  track.addEventListener('touchend',function(e){var dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>40)goTo(dx>0?cur+1:cur-1);startTimer()},{passive:true});
+  window.addEventListener('resize',function(){setW();goTo(cur)});
+  setW();goTo(0);startTimer();
+})();
+
+function openLB(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden'}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLB()});
+document.getElementById('lbX').addEventListener('click',closeLB);
+function closeLB(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB()});
+
+var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
+</script>
+</body>
+</html>
